@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>BBHEN (BlueBerryHEN)</b><br/>
-  A blue-aesthetic, white-text PlayStation 5 HEN & Toolbox inspired by OnionHEN — with loading-freeze protection
+  A PlayStation 5 HEN & Toolbox inspired by OnionHEN — with loading-freeze protection
 </p>
 
 <p align="center">
