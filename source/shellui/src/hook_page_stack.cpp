@@ -9,6 +9,7 @@
 
 #include "hooked_funcs.hpp"
 
+#include "external_symbols.hpp"
 #include "onpress_policy.hpp"
 #include "progress_dialog.hpp"
 #include "plugin_progress.hpp"
@@ -19,6 +20,46 @@
 #include "toolbox_route.hpp"
 
 #include <onion/platform.h>
+
+namespace {
+
+// BBHEN (BlueBerryHEN) deep blueberry-navy background for Toolbox pages.
+constexpr float kBbhenPageBgR = 10.0f / 255.0f;
+constexpr float kBbhenPageBgG = 26.0f / 255.0f;
+constexpr float kBbhenPageBgB = 58.0f / 255.0f;
+constexpr float kBbhenPageBgA = 1.0f;
+
+void apply_bbhen_toolbox_page_theme(MonoObject *page) {
+  if (!page || !pui_img || !mono_class_from_name ||
+      !mono_class_get_property_from_name) {
+    return;
+  }
+
+  MonoObject *bg =
+      CreateUIColor(kBbhenPageBgR, kBbhenPageBgG, kBbhenPageBgB, kBbhenPageBgA);
+  if (!bg) {
+    return;
+  }
+
+  MonoClass *panelClass =
+      mono_class_from_name(pui_img, "Sce.PlayStation.PUI.UI2", "Panel");
+  MonoClass *sceneClass =
+      mono_class_from_name(pui_img, "Sce.PlayStation.PUI.UI2", "Scene");
+
+  MonoObject *target = nullptr;
+  if (sceneClass && mono_class_get_property_from_name(sceneClass, "RootWidget")) {
+    target = Get_Property<MonoObject *>(sceneClass, page, "RootWidget");
+  }
+  if (!target) {
+    target = page;
+  }
+
+  if (panelClass && mono_class_get_property_from_name(panelClass, "BackgroundColor")) {
+    Set_Property_Invoke(panelClass, target, "BackgroundColor", bg);
+  }
+}
+
+} // namespace
 
 void SettingPageStackOnPopping_Hook(MonoObject *instance,
                                     MonoObject *outgoing,
@@ -58,9 +99,14 @@ void (*oSettingListCleanup)(MonoObject *) = nullptr;
 void SettingPageOnActivated_Hook(MonoObject *page, int transition) {
   if (oSettingPageOnActivated)
     oSettingPageOnActivated(page, transition);
-  // Firmware TransitionType.Pop = 2. This is reached after stack transition completion.
-  if (shellui_hooks_are_ready() && page && transition == 2)
-    onion::shellui::settings::refresh(page);
+  if (shellui_hooks_are_ready() && page) {
+    if (toolbox::toolbox_owns_settings_page(g_ui.active_page)) {
+      apply_bbhen_toolbox_page_theme(page);
+    }
+    // Firmware TransitionType.Pop = 2. This is reached after stack transition completion.
+    if (transition == 2)
+      onion::shellui::settings::refresh(page);
+  }
 }
 
 void SettingListCleanup_Hook(MonoObject *page) {
