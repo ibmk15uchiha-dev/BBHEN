@@ -7,16 +7,6 @@
   A blue-aesthetic, white-text PlayStation 5 HEN & Toolbox inspired by OnionHEN — with loading-freeze protection
 </p>
 
-> **What's different in BBHEN?**
-> - **Blue Aesthetic & White Text Theme:** Deep blueberry-navy overlay panels, cohesive sky/cobalt/ice-blue metric accents, crisp white values & text, custom BBHEN blue/white icons, and `★BBHEN Settings` in PS5 Settings.
-> - **Loading Freeze Fix:** Prevents PS5 ShellUI freezes when moving the controller or pressing buttons while BBHEN is loading by gating the `NPXS40002` (HomeUI) reload on controller input quiescence, neutralizing stray `GamePad.GetData` input during the reload critical window, and staggering daemon startup navigation.
-
-<p align="center">
-  <a href="README_ZH.md">简体中文</a>
-  ·
-  <b>English</b>
-</p>
-
 <p align="center">
   <b><a href="#features">Features</a></b>
   ·
@@ -25,8 +15,6 @@
   <b><a href="#build">Build</a></b>
   ·
   <b><a href="#configuration">Configuration</a></b>
-  ·
-  <b><a href="#support">Support</a></b>
   ·
   <b><a href="#credits">Credits</a></b>
 </p>
@@ -42,41 +30,22 @@
 </p>
 
 <p align="center">
-  OnionHEN is a modular payload stack for the PS5. One entry ELF prepares
-  the system, injects a ShellUI Toolbox,<br/>and then runs overlays, cheats,
-  payloads, and background services.
+  BBHEN (BlueBerryHEN) is a modular payload stack for the PS5 featuring a blueberry-blue aesthetic and crisp white text. One entry ELF prepares the system, injects the ShellUI Toolbox, and runs overlays, cheats, payloads, and background services.
 </p>
 
-<p align="center">
-  <img src="assets/screenshot_01.png" alt="OnionHEN home-screen entry"/>
-</p>
+> **What's different in BBHEN?**
+> - **Blue Aesthetic & White Text Theme:** Deep blueberry-navy overlay panels (`#0A1A3AE0`), cohesive sky/cobalt/ice-blue metric accents, crisp white (`#FFFFFF`) values and text, custom BBHEN blue/white icons, and `★BBHEN Settings` in PS5 Settings.
+> - **Loading Freeze Fix:** Prevents PS5 ShellUI freezes when moving the controller or pressing buttons while BBHEN is loading by gating the `NPXS40002` (HomeUI) reload on controller input quiescence (`HomeReloadGuard`), neutralizing stray `GamePad.GetData` input during the reload critical window, and staggering daemon startup navigation.
 
-<p align="center">
-  <img src="assets/screenshot_02.png" alt="OnionHEN in-game monitor bar"/>
-</p>
-
-<p align="center">
-  <img src="assets/screenshot_03.png" alt="OnionHEN Toolbox"/>
-</p>
-
-<br>
-
-## Fork / Modifications
-
-This repository is a modified fork of OnionHEN, originally developed by
-the upstream OnionHEN contributors.
-
-Changes in this fork were made by Chzy in 2026.
-
-The original copyright notices and license information are retained.
-This project remains licensed under the GNU General Public License,
-version 3 or later.
+---
 
 # Features
 
-OnionHEN is a practical homebrew stack for jailbroken PS5 consoles.
+BBHEN is a practical homebrew stack for jailbroken PS5 consoles.
 
-- **ShellUI Toolbox** — a settings page injected into the PS5 ShellUI
+- **ShellUI Toolbox** — a settings page injected into the PS5 ShellUI (`★BBHEN Settings`)
+- **Blue Aesthetic & White Text UI** — blueberry-navy overlay panels with sky/cobalt/ice-blue metric labels and crisp white text
+- **Loading-Freeze Protection** — controller input quiescence gate and input suppression during `NPXS40002` HomeUI reload
 - **System preparation** — raise privileges, remount filesystems, and block the update partition
 - **fSELF / fPKG** — bundled kstuff for homebrew SELF / PKG; loads by default, can be turned off in the Toolbox
 - **Plugin runtime** — discovers, validates, starts, stops, and removes descriptor-bearing plugin ELFs
@@ -92,8 +61,8 @@ OnionHEN is a practical homebrew stack for jailbroken PS5 consoles.
 - **Resilient runtime** — the critical daemon and utility daemon run apart; the main daemon can restart the utility
 - **Shared configuration** — the Toolbox and daemons use one versioned `config.ini`
 
-OnionHEN does not include a kernel exploit. The first hop still needs an
-external `elfldr` on **9021**. After that, OnionHEN starts its own private
+BBHEN does not include a kernel exploit. The first hop still needs an
+external `elfldr` on **9021**. After that, BBHEN starts its own private
 loader on **9020** for later ELF and user-payload launches.
 
 <br>
@@ -105,18 +74,18 @@ loader on **9020** for later ELF and user-payload launches.
 1. A jailbroken PS5
 2. An external [PS5 `elfldr`](https://github.com/ps5-payload-dev/elfldr) listening on port **9021** for the first hop
 
-### Load OnionHEN
+### Load BBHEN
 
 1. Run the kernel exploit and start the external `elfldr` service.
-2. Send `OnionHEN.elf` through the loader your exploit host provides.
+2. Send the built BBHEN payload `.elf` through the loader your exploit host provides.
 3. Wait for the utility daemon, `kstuff`, and the main daemon to start, in that order.
-4. Open PS5 Settings and enter the OnionHEN Toolbox.
+4. Open PS5 Settings and enter **★BBHEN Settings** (BBHEN Toolbox).
 
-Startup is sequential. After the first hop, OnionHEN uses its own
+Startup is sequential. After the first hop, BBHEN uses its own
 `onion_elfldr.elf` on port **9020** and keeps **9021** only as a fallback.
 
 ```text
-OnionHEN.elf → bootstrapper → onion_elfldr.elf (:9020) → util.elf → kstuff.elf → daemon.elf → Toolbox
+BBHEN payload → bootstrapper → onion_elfldr.elf (:9020) → util.elf → kstuff.elf → daemon.elf → Toolbox
 ```
 
 External plugins are discovered and started by the daemon after `kstuff` is
@@ -126,7 +95,7 @@ ready.
 
 FTP is provided by the separate
 [`onionHEN-ftpsrv-plugin`](https://github.com/OnionBuddies/onionHEN-ftpsrv-plugin).
-Install it as `/data/OnionHEN/plugins/FTPS00001.elf`; OnionHEN discovers and
+Install it as `/data/OnionHEN/plugins/FTPS00001.elf`; BBHEN discovers and
 starts the plugin, and its dynamic settings page provides enable, port, and
 restart controls. The plugin retains upstream `ftpsrv` commands such as
 `KILL`, `SELF`, `SCHK`, `MTRW`, and `AUTHID` where supported.
@@ -144,7 +113,7 @@ its own options under `/data/shadowmount/config.ini`.
 
 DPI v2 is provided by the optional external
 [`onionHEN-dpiv2-plugin`](https://github.com/OnionBuddies/onionHEN-dpiv2-plugin).
-Install it as `/data/OnionHEN/plugins/DPIV00001.elf`; OnionHEN discovers and
+Install it as `/data/OnionHEN/plugins/DPIV00001.elf`; BBHEN discovers and
 starts it, and its dynamic settings page provides enable, API port, WebUI port,
 and restart controls. The browser remains the installer interface, including
 chunked uploads, queue management, staged-file reuse, and SSE progress. The
@@ -153,11 +122,11 @@ default WebUI URL is `http://<console>:12800`.
 ### Remote Play
 
 Remote Play pairing is available from **Toolbox → Network → Remote Play**.
-The current account must already be activated. If it is not, OnionHEN blocks
+The current account must already be activated. If it is not, BBHEN blocks
 the Remote Play page and directs you to **Toolbox → Account → Account
-activation**. Once the account is activated, OnionHEN enables the Remote Play
+activation**. Once the account is activated, BBHEN enables the Remote Play
 registry setting and displays the pairing PIN. Enter that PIN in the official
-Remote Play client while the page is open; OnionHEN uses the native PS5 Remote
+Remote Play client while the page is open; BBHEN uses the native PS5 Remote
 Play service to confirm the registered device.
 
 The feature provides pairing and registration only. Video streaming and client
@@ -172,11 +141,11 @@ Place standalone payloads in:
 ```
 
 Only plain `.elf` files are supported. Auto-start can be turned on in the Toolbox;
-OnionHEN remembers that choice with a matching `.auto_start` file next to the ELF.
+BBHEN remembers that choice with a matching `.auto_start` file next to the ELF.
 
 All `.elf` filenames use the same Payload page, loader, and auto-start flow. A
 recorded running instance is left running by later launch and auto-start
-requests. OnionHEN plugins are a separate category and belong in
+requests. Plugins are a separate category and belong in
 `/data/OnionHEN/plugins/`.
 
 ### Cheats
@@ -192,12 +161,12 @@ optional process and 8-hex source ID:
 ```
 
 `PROCESS` is optional. `SOURCE_ID` is a stable physical-source discriminator.
-OnionHEN loads every compatible source for the title/version/process, so
+BBHEN loads every compatible source for the title/version/process, so
 independent JSON, SHN, MC4 and ShnExt files can coexist. A source with an
 explicit process is only used for that process; a source without one is
 generic.
 
-Cheats load from disk. If a file changes, OnionHEN reloads it without restarting the whole stack.
+Cheats load from disk. If a file changes, BBHEN reloads it without restarting the whole stack.
 
 `DOWNLOAD_CHEATS` downloads a cheat catalog ZIP over HTTPS (GitHub or cnb.cool), extracts the `cheats/` tree, and copies `json/`, `shn/`, and `mc4/` files into this directory with their original names. `[cheats] mirror=auto` uses cnb.cool when the UI/system language is Simplified Chinese, otherwise GitHub.
 
@@ -265,7 +234,7 @@ Nothing is written back into `source/`.
 ### Tests
 
 Host tests cover settings, IPC, payload helpers, cheat parsers, relocation,
-Toolbox routing, and shared platform code:
+Toolbox routing, `HomeReloadGuard`, and shared platform code:
 
 ```shell
 make -C source/util/tests clean
@@ -279,7 +248,7 @@ Linking the host tests needs Keystone on `KEYSTONE_PREFIX`
 
 # Configuration
 
-OnionHEN reads and writes the same config in two places:
+BBHEN reads and writes the same config in two places:
 
 ```text
 /data/OnionHEN/config.ini
@@ -287,7 +256,7 @@ OnionHEN reads and writes the same config in two places:
 ```
 
 Most options can be changed in the Toolbox. The format is
-`schema_version=1`. If no file exists, OnionHEN writes a commented
+`schema_version=1`. If no file exists, BBHEN writes a commented
 default from [`config.ini.example`](config.ini.example).
 
 | Key | Default | Values |
@@ -319,7 +288,7 @@ default from [`config.ini.example`](config.ini.example).
 | Path | Purpose |
 | --- | --- |
 | `/data/OnionHEN/payloads/` | User payload ELFs |
-| `/data/OnionHEN/plugins/` | Descriptor-bearing OnionHEN plugin ELFs |
+| `/data/OnionHEN/plugins/` | Descriptor-bearing plugin ELFs |
 | `/data/OnionHEN/cheats/` | Cheat files |
 | `/data/OnionHEN/cheats_tmp/` | Temporary HTTPS ZIP and extraction files, cleaned after sync |
 | `/data/OnionHEN/kstuff.elf` | Optional runtime override with priority over the embedded `kstuff` |
@@ -334,7 +303,7 @@ default from [`config.ini.example`](config.ini.example).
 | Tool | Purpose |
 | --- | --- |
 | [`scripts/daemon_log.py`](scripts/daemon_log.py) | Stream daemon logs from the console |
-| [`scripts/shutdown_onion.py`](scripts/shutdown_onion.py) | Shut down the OnionHEN userland stack without killing `kstuff` |
+| [`scripts/shutdown_onion.py`](scripts/shutdown_onion.py) | Shut down the userland stack without killing `kstuff` |
 | [`scripts/ps5_cmake.sh`](scripts/ps5_cmake.sh) | Run CMake through the PS5 payload SDK |
 | [`scripts/sync_dependencies.sh`](scripts/sync_dependencies.sh) | Fetch or build external payload inputs |
 
@@ -353,7 +322,7 @@ default from [`config.ini.example`](config.ini.example).
 │   ├── util/                  Utility daemon, IPC, and cheats
 │   ├── shellui/               Toolbox and ShellUI hooks
 │   ├── i18n/                  Shared Toolbox / notification locale catalogs
-│   ├── unpacker/              Final OnionHEN payload wrapper
+│   ├── unpacker/              Final payload wrapper
 │   ├── libonion_*/            Shared in-tree libraries
 │   ├── common/                Shared low-level implementations
 │   └── platform/ps5/stubs/    PS5 system-library link stubs
@@ -369,7 +338,7 @@ See [the architecture document](docs/arch.md) for the complete module and IPC ma
 
 # Troubleshooting
 
-1. Before loading OnionHEN, make sure the external `elfldr` is reachable on port **9021**.
+1. Before loading BBHEN, make sure the external `elfldr` is reachable on port **9021**.
 2. Make sure the payload was built for this firmware with a complete PS5 Payload SDK.
 3. If the Toolbox does not appear, wait for `util → kstuff → daemon` to finish and check the logs.
 4. If the build cannot get `kstuff.elf`, run `./scripts/sync_dependencies.sh` again or initialize the submodule.
@@ -377,43 +346,14 @@ See [the architecture document](docs/arch.md) for the complete module and IPC ma
 
 <br>
 
-# Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-<br>
-
-# Support
-
-<a href="https://ko-fi.com/0xp0co"><img src="https://img.shields.io/badge/Ko--fi-Support-FF6433?style=for-the-badge&logo=kofi&logoColor=white" alt="Support OnionHEN on Ko-fi"/></a>
-
-For Chinese users, you can also scan the QR codes below to donate:
-
-国内用户也可以扫描下方二维码进行捐赠：
-
-| Alipay (CN) | WeChat (CN) |
-| --- | --- |
-| <img src="assets/donation_alipay_cn.JPG" width="200" alt="Alipay"/> | <img src="assets/donation_wechat_cn.JPG" width="200" alt="WeChat"/> |
-
-If OnionHEN is useful to you, consider supporting further development. Thank you.
-
-<br>
-
 # Credits
 
-OnionHEN exists because of the PS5 homebrew and reverse-engineering community.
-
-### Contributors
-
-<p align="center">
-  <a href="https://github.com/aydencharles/onionHEN/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=aydencharles/onionHEN" alt="OnionHEN contributors"/>
-  </a>
-</p>
+BBHEN is inspired by OnionHEN and exists thanks to the PS5 homebrew and reverse-engineering community.
 
 ### Based on
 
-- [etaHEN](https://github.com/LightningMods/etaHEN) — LightningMods and contributors; source base of this tree
+- [OnionHEN](https://github.com/aydencharles/onionHEN) — upstream OnionHEN project and contributors
+- [etaHEN](https://github.com/LightningMods/etaHEN) — LightningMods and contributors; upstream source base
 - [GoldHEN](https://github.com/GoldHEN/GoldHEN) — SiSTR0 and contributors; the PS4 all-in-one HEN this project takes after
 
 ### Referenced
@@ -436,12 +376,6 @@ OnionHEN exists because of the PS5 homebrew and reverse-engineering community.
 - [7-Zip LZMA SDK](https://www.7-zip.org/sdk.html) — unpacker decompression
 - [miniz](https://github.com/richgel999/miniz) — cheat-file decompression
 
-### Testers
-
-即食面, 雨之声, 大饼电玩, 安定区, 随风, 麒麟, 尼克库尔曼, 云, 啊烦, 小小蔡, B站谢锡榆, 荆枫
-
-Thanks as well to everyone else who tested, researched, or sent usable feedback.
-
 <br>
 
 # License
@@ -449,5 +383,5 @@ Thanks as well to everyone else who tested, researched, or sent usable feedback.
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
 Third-party components retain their respective licenses and notices.
 
-> OnionHEN is an unofficial homebrew project and is not affiliated with Sony Interactive Entertainment.
+> BBHEN is an unofficial homebrew project and is not affiliated with Sony Interactive Entertainment.
 > Use it only on hardware you own and at your own risk. No warranty is provided.
