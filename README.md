@@ -174,6 +174,10 @@ Cheats load from disk. If a file changes, BBHEN reloads it without restarting th
 
 # Build
 
+### Prebuilt CI artifacts
+
+GitHub Actions builds BBHEN automatically on every push to `main`. Download the latest `BBHEN.elf` from the `BBHEN-release` artifact on the repository's **Actions** tab.
+
 ### Dependencies
 
 | Dependency | Purpose |
