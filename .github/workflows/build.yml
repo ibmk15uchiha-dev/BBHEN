@@ -33,6 +33,7 @@ jobs:
             curl \
             unzip \
             xz-utils \
+            librsvg2-bin \
             python3 \
             python3-pyelftools \
             pkg-config \
